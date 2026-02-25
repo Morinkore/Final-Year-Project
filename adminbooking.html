@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Booking Management</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('Admin.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* LAYOUT */
+.dashboard-layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    background:#b48458;
+    color:white;
+    padding-top:20px;
+}
+
+.logo{
+    display:block;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo img{
+    width:140px;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+}
+
+.sidebar ul li{
+    padding:15px 25px;
+}
+
+.sidebar ul li a{
+    color:white;
+    text-decoration:none;
+}
+
+.sidebar ul li:hover{
+    background:#DFBB73;
+}
+
+/* MAIN CONTENT */
+.main{
+    flex:1;
+}
+
+/* HEADER */
+header {
+    background-color: transparent;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+/* DASHBOARD CARDS */
+.dashboard {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.92);
+    padding: 20px;
+    flex: 1;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    margin: 0;
+    color: #B48458;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+}
+
+/* SEARCH */
+.search-bar {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.search-wrapper {
+    position: relative;
+}
+
+.search-wrapper i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: gray;
+}
+
+.search-wrapper input {
+    padding: 8px 8px 8px 35px;
+    width: 250px;
+}
+
+/* BUTTON */
+button {
+    padding: 8px 12px;
+    background-color: #B48458;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.95);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #eee;
+    text-align: center;
+}
+
+th {
+    background-color: #B48458;
+    color: white;
+}
+
+.status-confirmed {
+    color: darkgreen;
+    font-weight: bold;
+}
+
+.status-cancelled {
+    color: maroon;
+    font-weight: bold;
+}
+
+.status-pending {
+    color: darkorange;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="Hotel Reservation System.html" class="logo">
+            <img src="Logo-nb.png" alt="Cozy Nest Logo">
+        </a>
+
+        <ul>
+            <li><a href="admin5.html">Dashboard</a></li>
+            <li><a href="manageroom.html">Manage Rooms</a></li>
+            <li><a href="Customer.html">Customers</a></li>
+            <li><a href="AdminPayment.html">Payments</a></li>
+            <li><a href="review.html">Reviews</a></li>
+            <li><a href="Logout.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <header>
+            <h1>Booking Management</h1>
+        </header>
+
+        <!-- DASHBOARD SUMMARY -->
+        <div class="dashboard">
+            <div class="card">
+                <h3>12</h3>
+                <p>Total Bookings Today</p>
+            </div>
+            <div class="card">
+                <h3>5</h3>
+                <p>Check-ins Today</p>
+            </div>
+            <div class="card">
+                <h3>$2,450</h3>
+                <p>Today's Revenue</p>
+            </div>
+        </div>
+
+        <div class="container">
+
+            <!-- SEARCH + ADD -->
+            <div class="search-bar">
+                <div class="search-wrapper">
+                    <i class="fa fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by guest name...">
+                </div>
+
+                <button>
+                    <i class="fa fa-plus"></i> Add Booking
+                </button>
+            </div>
+
+            <!-- BOOKINGS TABLE -->
+            <table>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Guest Name</th>
+                    <th>Room</th>
+                    <th>Check-In</th>
+                    <th>Check-Out</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+                <tr>
+                    <td>#B001</td>
+                    <td>John Smith</td>
+                    <td>Deluxe 101</td>
+                    <td>20 June 2025</td>
+                    <td>23 June 2025</td>
+                    <td>Paid</td>
+                    <td class="status-confirmed">Confirmed</td>
+                    <td>
+                        <button><i class="fa fa-edit"></i></button>
+                        <button><i class="fa fa-trash"></i></button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>#B002</td>
+                    <td>Sarah Lee</td>
+                    <td>Executive 202</td>
+                    <td>21 June 2025</td>
+                    <td>22 June 2025</td>
+                    <td>Pending</td>
+                    <td class="status-pending">Pending</td>
+                    <td>
+                        <button><i class="fa fa-edit"></i></button>
+                        <button><i class="fa fa-trash"></i></button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>#B003</td>
+                    <td>Michael Brown</td>
+                    <td>Suite 305</td>
+                    <td>18 June 2025</td>
+                    <td>20 June 2025</td>
+                    <td>Paid</td>
+                    <td class="status-cancelled">Cancelled</td>
+                    <td>
+                        <button><i class="fa fa-edit"></i></button>
+                        <button><i class="fa fa-trash"></i></button>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

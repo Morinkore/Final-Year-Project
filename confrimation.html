@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmation</title>
+  <link rel="stylesheet" href="HRS2.css">
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+<section class="confirmation-section">
+  <div class="confirmation-box">
+    <h2>Booking Confirmed!</h2>
+    <p>Thank you, <span id="name"></span>, your booking has been confirmed.</p>
+
+    <h3>Booking Details</h3>
+    <p><strong>Room:</strong> <span id="room"></span></p>
+    <p><strong>Check-in:</strong> <span id="checkin"></span></p>
+    <p><strong>Check-out:</strong> <span id="checkout"></span></p>
+    <p><strong>Guests:</strong> <span id="guests"></span></p>
+    <p><strong>Number of Rooms:</strong> <span id="RoomNum"></span></p>
+    <p><strong>Nights:</strong> <span id="nights"></span></p>
+    <p><strong>Total Paid:</strong> <span id="total"></span></p>
+  </div>
+</section>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+document.getElementById("name").textContent = params.get("fullname");
+document.getElementById("room").textContent = params.get("room");
+document.getElementById("checkin").textContent = params.get("checkin");
+document.getElementById("checkout").textContent = params.get("checkout");
+document.getElementById("guests").textContent = params.get("guests");
+document.getElementById("RoomNum").textContent = params.get("rooms");
+document.getElementById("nights").textContent = params.get("nights");
+document.getElementById("total").textContent = Number(params.get("total")).toLocaleString("en-US", { style: "currency", currency: "USD" });
+</script>
+
+</body>
+</html>

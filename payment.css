@@ -1,0 +1,160 @@
+/* --- Global Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Merriweather", serif;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #eef3f2;
+  color: #333;
+}
+
+/* --- Navbar --- */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  padding: 15px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+nav .logo img {
+  width: 130px;
+}
+
+.nav-links {
+  position: fixed;
+  top: 0;
+  right: -220px;
+  background: #DFBB73;
+  width: 220px;
+  height: 100vh;
+  transition: right 0.5s;
+  z-index: 2000;
+}
+
+.nav-links ul {
+  list-style: none;
+  padding: 50px 20px;
+}
+
+.nav-links ul li {
+  margin: 25px 0;
+}
+
+.nav-links ul li a {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav .fa {
+  display: block;
+  color: #EED1A6;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* --- Payment Section --- */
+.payment-section {
+  padding: 120px 20px 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.payment-box {
+  background-color: #B48458;
+  padding: 40px 30px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  color: #FFF0BF;
+}
+
+.payment-box h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+.booking-summary {
+  background: rgba(0,0,0,0.15);
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.booking-summary h3 {
+  margin-bottom: 10px;
+  color: #DDB984;
+}
+
+.booking-summary p {
+  margin-bottom: 5px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #FFF0BF;
+  background: transparent;
+  color: #fff;
+}
+
+.input-group-inline {
+  display: flex;
+  gap: 10px;
+}
+
+.input-group-inline .input-group {
+  flex: 1;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #DFBB73;
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #EBD099;
+}
+
+/* --- Mobile --- */
+@media (max-width: 768px) {
+  .payment-box {
+    padding: 30px 20px;
+  }
+
+  .payment-section {
+    padding: 100px 15px 40px;
+  }
+}

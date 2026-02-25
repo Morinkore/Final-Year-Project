@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Room Management</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('Admin.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* DASHBOARD LAYOUT */
+.dashboard-layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    background:#b48458;
+    color:white;
+    padding-top:20px;
+}
+
+.logo{
+    display:block;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo img{
+    width:140px;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+}
+
+.sidebar ul li{
+    padding:15px 25px;
+}
+
+.sidebar ul li a{
+    color:white;
+    text-decoration:none;
+}
+
+.sidebar ul li:hover{
+    background:#DFBB73;
+}
+
+/* MAIN CONTENT */
+.main{
+    flex:1;
+}
+
+/* HEADER */
+header {
+    background-color: transparent;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notification-bar {
+    background-color: #B48458;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    margin: 0 20px 20px 20px;
+    border-radius: 8px;
+}
+
+.container {
+    padding: 20px;
+}
+
+/* SEARCH */
+.search-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.search-wrapper i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.search-wrapper input {
+    padding: 8px 8px 8px 35px;
+    width: 250px;
+}
+
+.search-bar button {
+    padding: 8px 12px;
+    margin-left: 10px;
+    background:#B48458;
+    color:white;
+    border:none;
+    border-radius:4px;
+}
+
+/* TABS */
+.tabs {
+    margin: 20px 0;
+}
+
+.tabs button {
+    padding: 10px 15px;
+    margin-right: 5px;
+    border: none;
+    cursor: pointer;
+    background-color: #EBD099 ;
+    border-radius: 4px;
+}
+
+.tabs button.active {
+    background-color: #B48458;
+    color: white;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(255,255,255,0.95);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #eee;
+    text-align: center;
+}
+
+th {
+    background-color: #B48458;
+    color: white;
+}
+
+.available {
+    color: darkgreen;
+    font-weight: bold;
+}
+
+.booked {
+    color: maroon;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="Hotel Reservation System.html" class="logo">
+            <img src="Logo-nb.png" alt="Cozy Nest Logo">
+        </a>
+
+        <ul>
+            <li><a href="admin5.html">Dashboard</a></li>
+            <li><a href="Customer.html">Customers</a></li>
+            <li><a href="adminbooking.html">Bookings</a></li>
+            <li><a href="AdminPayment.html">Payments</a></li>
+            <li><a href="review.html">Reviews</a></li>
+            <li><a href="report.html">Reports</a></li>
+            <li><a href="Logout.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <header>
+            <h1>Room Management</h1>
+        </header>
+
+        <div class="notification-bar">
+            🔔 3 rooms are scheduled for checkout today.
+        </div>
+
+        <div class="container">
+
+            <div class="search-bar">
+                <div class="search-wrapper">
+                    <i class="fa fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by room name...">
+                </div>
+                <button onclick="searchRooms()">Search</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('allRooms')">All Rooms</button>
+                <button class="tab-btn" onclick="showTab('availableRooms')">Available Rooms</button>
+                <button class="tab-btn" onclick="showTab('bookedRooms')">Booked Rooms</button>
+            </div>
+
+            <!-- ALL ROOMS -->
+            <div id="allRooms">
+                <table>
+                    <tr>
+                        <th>Room Name</th>
+                        <th>Bed Type</th>
+                        <th>Floor</th>
+                        <th>Facilities</th>
+                        <th>Rate ($/night)</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>Deluxe 101</td>
+                        <td>King</td>
+                        <td>1</td>
+                        <td>WiFi, TV, AC</td>
+                        <td>120</td>
+                        <td class="available">Available</td>
+                    </tr>
+                    <tr>
+                        <td>Executive 202</td>
+                        <td>Queen</td>
+                        <td>2</td>
+                        <td>WiFi, TV, AC, Mini Bar</td>
+                        <td>180</td>
+                        <td class="booked">Booked</td>
+                    </tr>
+                    <tr>
+                        <td>Suite 305</td>
+                        <td>King</td>
+                        <td>3</td>
+                        <td>WiFi, TV, AC, Jacuzzi</td>
+                        <td>250</td>
+                        <td class="available">Available</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- AVAILABLE ROOMS -->
+            <div id="availableRooms" class="hidden">
+                <table>
+                    <tr>
+                        <th>Room Name</th>
+                        <th>Bed Type</th>
+                        <th>Floor</th>
+                        <th>Facilities</th>
+                        <th>Rate ($/night)</th>
+                    </tr>
+                    <tr>
+                        <td>Deluxe 101</td>
+                        <td>King</td>
+                        <td>1</td>
+                        <td>WiFi, TV, AC</td>
+                        <td>120</td>
+                    </tr>
+                    <tr>
+                        <td>Suite 305</td>
+                        <td>King</td>
+                        <td>3</td>
+                        <td>WiFi, TV, AC, Jacuzzi</td>
+                        <td>250</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- BOOKED ROOMS -->
+            <div id="bookedRooms" class="hidden">
+                <table>
+                    <tr>
+                        <th>Room Name</th>
+                        <th>Bed Type</th>
+                        <th>Floor</th>
+                        <th>Facilities</th>
+                        <th>Rate ($/night)</th>
+                    </tr>
+                    <tr>
+                        <td>Executive 202</td>
+                        <td>Queen</td>
+                        <td>2</td>
+                        <td>WiFi, TV, AC, Mini Bar</td>
+                        <td>180</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function showTab(tabId) {
+    document.getElementById('allRooms').classList.add('hidden');
+    document.getElementById('availableRooms').classList.add('hidden');
+    document.getElementById('bookedRooms').classList.add('hidden');
+    document.getElementById(tabId).classList.remove('hidden');
+
+    let buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+function searchRooms() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let tables = document.querySelectorAll("table");
+
+    tables.forEach(table => {
+        let rows = table.getElementsByTagName("tr");
+        for (let i = 1; i < rows.length; i++) {
+            let roomName = rows[i].getElementsByTagName("td")[0];
+            if (roomName) {
+                let textValue = roomName.textContent || roomName.innerText;
+                rows[i].style.display = textValue.toLowerCase().includes(input) ? "" : "none";
+            }
+        }
+    });
+}
+</script>
+
+</body>
+</html>

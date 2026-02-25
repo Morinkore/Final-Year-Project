@@ -1,0 +1,79 @@
+.booking-page {
+  padding: 140px 20px 60px;
+  display: flex;
+  justify-content: center;
+  background-image: url('Home.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  color: #fff;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+.booking-page::before {
+  content: "";
+position: absolute;
+inset: 0;
+background: rgba(0,0,0,0.4);
+z-index: 1;
+pointer-events: none;
+}
+
+.booking-page > * {
+position: relative;
+z-index: 2;
+}
+
+.booking-box {
+  background-color: #B48458;
+  padding: 40px 30px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  color: #FFF0BF;
+}
+
+.booking-box h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #FFF0BF;
+  background: transparent;
+  color: #DFBB73
+}
+
+button {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  background-color: #DFBB73;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #EBD099;
+}

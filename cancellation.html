@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cancel Booking | Cozy Nest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="HRS2.css">
+</head>
+<body>
+
+<section class="cancel-section">
+  <div class="cancel-box">
+    <h2>Cancel Booking</h2>
+
+    <p><strong>Booking ID:</strong> <span id="bookingId"></span></p>
+    <p><strong>Room:</strong> <span id="room"></span></p>
+    <p><strong>Check-in:</strong> <span id="checkin"></span></p>
+
+    <p class="warning">
+       Cancellation may be subject to refund policy.
+    </p>
+
+    <button onclick="confirmCancel()">Confirm Cancellation</button>
+  </div>
+</section>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const bookingId = params.get("bookingId");
+
+document.getElementById("bookingId").textContent = bookingId;
+
+// Optional: fetch booking details
+fetch(`/api/bookings/${bookingId}`)
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("room").textContent = data.room;
+    document.getElementById("checkin").textContent = data.checkin;
+  });
+
+function confirmCancel() {
+  fetch(`/api/bookings/cancel/${bookingId}`, {
+    method: "POST"
+  })
+  .then(res => res.json())
+  .then(() => {
+    alert("Booking cancelled successfully");
+    window.location.href = "index.html";
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - Hotel Booking</title>
+  <link rel="stylesheet" href="HRS2.css">
+   <link rel="stylesheet" href="booking.css">
+  <link rel="stylesheet" href="payment.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <a href="Hotel Reservation System.html" class="logo"><img src="Logo-nb.png" alt="Cozy Nest Logo"></a>
+  <i class="fa fa-bars" onclick="toggleMenu()"></i>
+  <div class="nav-links" id="navLinks">
+    <ul>
+      <li><a href="Hotel Reservation System.html">Home</a></li>
+      <li><a href="Hotel Reservation System.html#ACCOMMODATION">Rooms</a></li>
+      <li><a href="Hotel Reservation System.html#FACILITIES">Facilities</a></li>
+      <li><a href="Hotel Reservation System.html#ABOUT">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Payment Section -->
+<section class="payment-section">
+  <div class="payment-box">
+    <h2>Complete Your Booking</h2>
+
+    <!-- Booking Summary -->
+    <div class="booking-summary">
+      <h3>Booking Summary</h3>
+      <p><strong>Room:</strong> <span id="room"></span></p>
+      <p><strong>Number of Rooms:</strong> <span id="RoomNum"></span></p>
+      <p><strong>Check-in:</strong> <span id="checkin"></span></p>
+      <p><strong>Check-out:</strong> <span id="checkout"></span></p>
+      <p><strong>Guests:</strong> <span id="guests"></span></p>
+      <p><strong>Total:</strong> $<span id="total"></span></p>
+    </div>
+
+    <!-- Payment Form -->
+    <form class="payment-form">
+      <div class="input-group">
+        <label for="name">Name on Card</label>
+        <input type="text" id="name" placeholder="John Doe" required>
+      </div>
+
+      <div class="input-group">
+        <label for="card">Card Number</label>
+        <input type="text" id="card" placeholder="1234 5678 9012 3456" required>
+      </div>
+
+      <div class="input-group-inline">
+        <div class="input-group">
+          <label for="expiry">Expiry Date</label>
+          <input type="text" id="expiry" placeholder="MM/YY" required>
+        </div>
+        <div class="input-group">
+          <label for="cvv">CVV</label>
+          <input type="text" id="cvv" placeholder="123" required>
+        </div>
+      </div>
+
+      <button type="submit">Pay Now</button>
+      <p class="note">You can make a transfer to our account.</p>
+    </form>
+  </div>
+</section>
+
+<script>
+// Navbar toggle
+const navLinks = document.getElementById("navLinks");
+
+function toggleMenu() {
+  if (navLinks.style.right === "0px") {
+    navLinks.style.right = "-220px"; // close menu
+  } else {
+    navLinks.style.right = "0"; // open menu
+  }
+}
+
+// Close menu when clicking a nav link
+document.querySelectorAll("#navLinks ul li a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.style.right = "-220px";
+  });
+});
+
+// Optional: Close menu if clicking outside it
+document.addEventListener("click", (e) => {
+  if (!navLinks.contains(e.target) && !e.target.classList.contains("fa-bars")) {
+    navLinks.style.right = "-220px";
+  }
+});
+
+// Booking summary population
+const params = new URLSearchParams(window.location.search);
+
+document.getElementById("room").textContent = params.get("room");
+document.getElementById("RoomNum").textContent = params.get("rooms");
+document.getElementById("checkin").textContent = params.get("checkin");
+document.getElementById("checkout").textContent = params.get("checkout");
+document.getElementById("guests").textContent = params.get("guests");
+document.getElementById("total").textContent = Number(params.get("total")).toLocaleString('en-US', {style: 'currency', currency: 'USD'});
+document.getElementById("nights").textContent = params.get("nights");
+
+// Payment form submit
+document.querySelector(".payment-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  window.location.href =
+    `confirmation.html?room=${params.get("room")}` +
+    `&RoomNum=${params.get("rooms")}` +
+    `&checkin=${params.get("checkin")}` +
+    `&checkout=${params.get("checkout")}` +
+    `&guests=${params.get("guests")}` +
+    `&nights=${params.get("nights")}` +
+    `&total=${params.get("total")}`;
+
+    window.location.href = confirmationUrl;
+});
+</script>
+</body>
+</html>

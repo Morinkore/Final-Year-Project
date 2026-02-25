@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking | Cozy Nest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="HRS2.css">
+  <link rel="stylesheet" href="booking.css">
+  <link rel="stylesheet" href="payment.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+  <a href="Hotel Reservation System.html" class="logo">
+    <img src="Logo-nb.png" alt="Cozy Nest Logo">
+  </a>
+
+  <div class="nav-links" id="navLinks">
+    <i class="fa fa-times" onclick="hideMenu()"></i>
+    <ul>
+      <li><a href="Hotel Reservation System.html">Home</a></li>
+      <li><a href="Hotel Reservation System.html#ACCOMMODATION">Rooms</a></li>
+      <li><a href="Hotel Reservation System.html#FACILITIES">Facilities</a></li>
+      <li><a href="Hotel Reservation System.html#ABOUT">About</a></li>
+    </ul>
+  </div>
+
+  <i class="fa fa-bars" onclick="showMenu()"></i>
+</nav>
+
+<!-- Booking Section -->
+<section class="booking-page">
+  <div class="booking-box">
+    <h2>Book Your Stay</h2>
+
+    <div class="input-group">
+      <label>Full Name</label>
+      <input type="text" id="fullname" required>
+    </div>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="email" required>
+    </div>
+
+    <div class="input-group">
+      <label>Phone</label>
+      <input type="tel" id="phone" required>
+    </div>
+
+    <div class="input-group">
+      <label>Check-in</label>
+      <input type="date" id="checkin" required>
+    </div>
+
+    <div class="input-group">
+      <label>Check-out</label>
+      <input type="date" id="checkout" required>
+    </div>
+
+    <div class="input-group">
+      <label>Guests</label>
+      <select id="guests" required>
+        <option value="">Select</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4+</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label>Number of Rooms</label>
+      <select id="RoomNum" required>
+        <option value="">Select</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4+</option>
+      </select>
+    </div>
+
+
+    <div class="input-group">
+      <label>Room Type</label>
+      <select id="room" required>
+        <option value="">Choose Room</option>
+        <option>Standard Room</option>
+        <option>Deluxe Room</option>
+        <option>Suite</option>
+      </select>
+    </div>
+
+    <button onclick="goToPayment()">Proceed to Payment</button>
+    <p class="note">We'll send a confirmation email after booking.</p>
+  </div>
+</section>
+
+<script src="HRS.js">
+  // Navbar toggle
+var navLinks = document.getElementById("navLinks");
+
+function showMenu() {
+  navLinks.style.right = "0";
+}
+
+function hideMenu() {
+  navLinks.style.right = "-220px"; // Match CSS width
+}
+
+function goToPayment() {
+  const room = document.getElementById("room").value;
+  const checkin = document.getElementById("checkin").value;
+  const checkout = document.getElementById("checkout").value;
+  const guests = document.getElementById("guests").value;
+  const rooms = document.getElementById("RoomNum").value;
+
+  if (!room || !checkin || !checkout || !guests || !rooms) {
+    alert("Please fill all booking details");
+    return;
+  }
+
+  // Price per night for each room type
+  const prices = {
+    "Standard Room": 1000,
+    "Deluxe Room": 2000,
+    "Suite": 3000
+  };
+
+  // Calculate number of nights
+  const checkInDate = new Date(checkin);
+  const checkOutDate = new Date(checkout);
+  const oneDay = 1000 * 60 * 60 * 24; // milliseconds in a day
+  const nights = Math.ceil((checkOutDate - checkInDate) / oneDay);
+
+  // Calculate total
+  const total = prices[room] * nights * parseInt(rooms);
+
+  // Redirect to payment page with all details
+  window.location.href = `payment.html?room=${encodeURIComponent(room)}&checkin=${checkin}&checkout=${checkout}&guests=${guests}&rooms=${rooms}&nights=${nights}&total=${total}`;
+}
+
+  window.location.href =
+    `payment.html?room=${encodeURIComponent(room)}` +
+    `&roomNum=${roomNum}` +
+    `&checkin=${checkin}` +
+    `&checkout=${checkout}` +
+    `&nights=${nights}` +
+    `&guests=${guests}` +
+    `&total=${total}`;
+</script>
+
+</body>
+</html>

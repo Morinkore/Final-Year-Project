@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Reviews - StayZone</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("Admin.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* Layout */
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+
+/* Sidebar */
+.sidebar{
+    width:240px;
+    background:#b48458;
+    color:white;
+    padding-top:20px;
+}
+
+.logo{
+    display:block;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo img{
+    width:140px;
+}
+
+.sidebar ul{
+    list-style:none;
+    padding:0;
+}
+
+.sidebar ul li{
+    padding:15px 25px;
+}
+
+.sidebar ul li a{
+    color:white;
+    text-decoration:none;
+}
+
+.sidebar ul li:hover{
+    background:#DFBB73;
+}
+
+/* Main */
+.main{
+    flex:1;
+    padding:20px 30px;
+    color:white;
+}
+
+/* Page header */
+.page-title{
+    margin-bottom:20px;
+}
+
+/* Content grid */
+.content{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+/* Glass card */
+.card{
+    background:rgba(255,255,255,0.92);
+    color:#333;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Reviews */
+.review{
+    border-bottom:1px solid #eee;
+    padding:15px 0;
+}
+
+.review:last-child{
+    border-bottom:none;
+}
+
+.review h4{
+    margin:0;
+    color:#b48458;
+}
+
+.stars{
+    color:#DFBB73;
+    margin:5px 0;
+}
+
+.reply-btn{
+    margin-top:8px;
+    background:#b48458;
+    color:white;
+    border:none;
+    padding:6px 12px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Task Corner */
+.task{
+    display:flex;
+    align-items:center;
+    margin:10px 0;
+}
+
+.task input{
+    margin-right:10px;
+}
+
+.task.done span{
+    text-decoration:line-through;
+    color:#999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="Hotel Reservation System.html" class="logo">
+            <img src="Logo-nb.png" alt="Cozy Nest Logo">
+        </a>
+
+        <ul>
+            <li><a href="admin5.html">Dashboard</a></li>
+            <li><a href="manageroom.html">Manage Rooms</a></li>
+            <li><a href="Customer.html">Customers</a></li>
+            <li><a href="adminbooking.html">Bookings</a></li>
+            <li><a href="AdminPayment.html">Payments</a></li>
+            <li><a href="Logout.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="page-title">
+            <h2>Guest Reviews </h2>
+            <p>Monitor guest feedback and stay on top of daily responsibilities.</p>
+        </div>
+
+        <div class="content">
+
+            <!-- Reviews -->
+            <div class="card">
+                <h3>Recent Guest Reviews</h3>
+
+                <div class="review">
+                    <h4>Sarah M.</h4>
+                    <div class="stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <p>Beautiful rooms and excellent service. Will definitely return!</p>
+                    <button class="reply-btn">Reply</button>
+                </div>
+
+                <div class="review">
+                    <h4>James K.</h4>
+                    <div class="stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <p>Great experience overall. Check-in was very smooth.</p>
+                    <button class="reply-btn">Reply</button>
+                </div>
+
+                <div class="review">
+                    <h4>Linda A.</h4>
+                    <div class="stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <p>Nice stay but WiFi could be improved.</p>
+                    <button class="reply-btn">Reply</button>
+                </div>
+
+            </div>
+
+            <!-- Task Corner -->
+            <div class="card">
+                <h3>Admin Task Corner</h3>
+
+                <label class="task">
+                    <input type="checkbox">
+                    <span>Review new bookings</span>
+                </label>
+
+                <label class="task">
+                    <input type="checkbox">
+                    <span>Confirm today’s check-ins</span>
+                </label>
+
+                <label class="task">
+                    <input type="checkbox">
+                    <span>Respond to guest reviews</span>
+                </label>
+
+                <label class="task">
+                    <input type="checkbox">
+                    <span>Update room availability</span>
+                </label>
+
+                <label class="task">
+                    <input type="checkbox">
+                    <span>Generate daily report</span>
+                </label>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
